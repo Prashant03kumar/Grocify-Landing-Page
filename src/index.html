@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- So you can write all your responsive styles inline by prefixing them with breakpoint names. -->
+    <!-- This means:
+
+      px-6 → default padding-x = 1.5rem for all screens (mobile-first).
+      sm:px-10 → when the screen is ≥ 640px, padding-x becomes 2.5rem.
+      md:px-16 → when the screen is ≥ 768px, padding-x becomes 4rem.
+      lg:px-28 → when the screen is ≥ 1024px, padding-x becomes 7rem.
+      py-5 → padding-y = 1.25rem for all sizes (no change).
+      
+      Each larger breakpoint overrides the previous one, making it adapt automatically to different device widths.
+       -->
+    <div
+      class="min-h-screen bg-[url('../images/image.png')] bg-center bg-cover bg-no-repeat px-6 sm:px-10 md:px-16 lg:px-28 py-5"
+    >
+      <!-- we remove container because it doesnt mean full width hero sections it add a max-width like 1280 px -->
+      <nav class="flex flex-wrap items-center justify-between">
+        <!-- on mobile this will squeeze overflow allows wrapping  -->
+        <img
+          src="../images/logo.png"
+          class="w-32 sm:w-36 md:w-40 cursor-pointer"
+          alt="logo image"
+        />
+        <ul class="flex-1 text-center text-white">
+          <li class="list-none inline-block px-5">
+            <a href="#" class="no-underline px-2">Home</a>
+          </li>
+          <li class="list-none inline-block px-5">
+            <a href="#" class="no-underline px-2">About</a>
+          </li>
+          <li class="list-none inline-block px-5">
+            <a href="#" class="no-underline px-2">Features</a>
+          </li>
+          <li class="list-none inline-block px-5">
+            <a href="#" class="no-underline px-2">Contact</a>
+          </li>
+        </ul>
+        <ul>
+          <img
+            src="../images/cart.png"
+            class="w-6 sm:w-7 md:w-8 cursor-pointer"
+            alt=""
+          />
+        </ul>
+      </nav>
+      <div class="text-white mt-48 max-w-xl">
+        <h1 class="text-6xl font-semibold leading-normal">
+          Groceries<br />delivery in <span class="font-light">15 mins</span>
+        </h1>
+        <p>
+          Grocify offer a wide range of products, including fresh products,
+          meats, dairy, baked goods and non-perishable items.
+        </p>
+      </div>
+      <div class="mt-10 flex gap-4 max-w-md">
+        <a
+          href="#"
+          class="flex-1 bg-yellow-300 rounded-3xl py-3.5 font-medium text-center border-2 border-transparent hover:bg-transparent hover:text-white hover:border-yellow-300 duration-300"
+        >
+          Order Now
+        </a>
+        <!-- The duration-300 (transition duration) defines how smoothly those changes happen. 
+         “Whenever something changes (hover, focus, active, etc.), animate the change over 300ms.”-->
+        <a
+          href="#"
+          class="flex-1 bg-blue-300 rounded-3xl py-3.5 font-medium text-center border-2 border-transparent hover:bg-transparent hover:text-white hover:border-blue-300 duration-300"
+        >
+          Download App
+          <span class="text-lg inline-block rotate-90">&#10148;</span>
+        </a>
+        <!-- when i used inline block it rotate other wise not  -->
+      </div>
+    </div>
+  </body>
+</html>
+
+<!-- You want both buttons to:
+
+Stay the same width ✅
+
+Look balanced ✅
+
+Remain responsive ✅
+
+Option 1 — Set a Fixed Width
+Option 3 — Equal Flex Items (Best for dynamic content)
+🔹 flex + flex-1 → both buttons take equal space.
+🔹 gap-4 → small spacing between them.
+🔹 max-w-md → limits total width on large screens so they don’t stretch too far.
+-->
